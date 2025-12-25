@@ -11,25 +11,26 @@ const values = [
 const About = () => {
   return (
     <Layout>
-      <section className="py-24">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center mb-16">
-            <h1 className="text-4xl md:text-5xl font-bold font-mono mb-6">
+      <section className="modern-section">
+        <div className="modern-container">
+          <div className="max-w-4xl mx-auto text-center mb-20">
+            <h1 className="modern-heading">
               About <span className="text-gradient">CodeHub</span>
             </h1>
-            <p className="text-lg text-muted-foreground">
+            <p className="modern-subheading max-w-3xl mx-auto">
               CodeHub is a student-led technical club dedicated to fostering innovation, learning, and collaboration. We bring together passionate students who want to build, learn, and grow together.
             </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+
+          <div className="modern-grid grid-cols-1 md:grid-cols-2 max-w-6xl mx-auto">
             {values.map((item, index) => (
-              <div key={index} className="glass glass-hover rounded-xl p-6">
-                <div className="p-3 rounded-lg bg-primary/10 w-fit mb-4">
-                  <item.icon className="h-6 w-6 text-primary" />
+              <div key={index} className="modern-card p-8 group">
+                <div className="p-4 rounded-2xl bg-gradient-to-br from-primary/10 to-accent/10 w-fit mb-6 group-hover:scale-110 transition-transform duration-300">
+                  <item.icon className="h-8 w-8 text-primary" />
                 </div>
-                <h3 className="font-mono font-semibold text-xl mb-2">{item.title}</h3>
-                <p className="text-muted-foreground">{item.description}</p>
+                <h3 className="font-mono font-bold text-2xl mb-4 text-foreground">{item.title}</h3>
+                <p className="text-muted-foreground text-lg leading-relaxed">{item.description}</p>
+                <div className="mt-6 w-12 h-1 bg-gradient-to-r from-primary to-accent rounded-full opacity-60 group-hover:opacity-100 transition-opacity" />
               </div>
             ))}
           </div>

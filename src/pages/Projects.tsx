@@ -12,26 +12,43 @@ const projects = [
 const Projects = () => {
   return (
     <Layout>
-      <section className="py-24">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl font-bold font-mono mb-6">Our <span className="text-gradient">Projects</span></h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Explore the innovative projects built by our members.</p>
+      <section className="modern-section">
+        <div className="modern-container">
+          <div className="text-center mb-20">
+            <h1 className="modern-heading">Our <span className="text-gradient">Projects</span></h1>
+            <p className="modern-subheading max-w-3xl mx-auto">Explore the innovative projects built by our members.</p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+          <div className="modern-grid grid-cols-1 md:grid-cols-2 max-w-7xl mx-auto">
             {projects.map((project, index) => (
-              <div key={index} className="glass glass-hover rounded-xl overflow-hidden group">
-                <img src={project.image} alt={project.title} className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
-                <div className="p-6">
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className={`px-2 py-1 rounded-full text-xs font-mono ${project.status === 'ongoing' ? 'bg-accent/20 text-accent' : 'bg-primary/20 text-primary'}`}>{project.status}</span>
+              <div key={index} className="modern-card overflow-hidden group">
+                <div className="relative overflow-hidden">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute top-4 right-4">
+                    <span className={`px-3 py-1 rounded-full text-xs font-mono font-semibold ${
+                      project.status === 'ongoing'
+                        ? 'bg-accent/90 text-white shadow-lg'
+                        : 'bg-primary/90 text-white shadow-lg'
+                    }`}>
+                      {project.status}
+                    </span>
                   </div>
-                  <h3 className="font-mono font-semibold text-xl mb-2">{project.title}</h3>
-                  <p className="text-muted-foreground text-sm mb-4">{project.description}</p>
-                  <div className="flex gap-2">
-                    <Button variant="outline" size="sm"><Github className="h-4 w-4 mr-2" />Code</Button>
-                    <Button variant="ghost" size="sm"><ExternalLink className="h-4 w-4 mr-2" />Demo</Button>
+                </div>
+                <div className="p-8">
+                  <h3 className="font-mono font-bold text-2xl mb-4 text-foreground">{project.title}</h3>
+                  <p className="text-muted-foreground text-base leading-relaxed mb-6">{project.description}</p>
+                  <div className="flex gap-3">
+                    <Button variant="outline" size="sm" className="flex-1 hover:scale-105 transition-transform">
+                      <Github className="h-4 w-4 mr-2" />Code
+                    </Button>
+                    <Button variant="ghost" size="sm" className="flex-1 hover:scale-105 transition-transform">
+                      <ExternalLink className="h-4 w-4 mr-2" />Demo
+                    </Button>
                   </div>
                 </div>
               </div>

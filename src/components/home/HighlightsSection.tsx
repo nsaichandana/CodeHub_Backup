@@ -31,41 +31,39 @@ const highlights = [
 
 export function HighlightsSection() {
   return (
-    <section className="py-24 bg-card/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold font-mono mb-4">
+    <section className="modern-section bg-card/30">
+      <div className="modern-container">
+        <div className="text-center mb-20">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold font-mono mb-6">
             What's <span className="text-gradient">Happening</span>
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
             Stay updated with our latest projects, events, and achievements.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="modern-grid grid-cols-1 lg:grid-cols-3 max-w-7xl mx-auto">
           {highlights.map((item, index) => (
             <div
               key={index}
-              className="glass rounded-xl overflow-hidden group hover:border-primary/30 transition-all duration-300"
+              className="modern-card p-8 group hover:ring-2 hover:ring-primary/30 transition-all duration-300"
             >
-              <div className="p-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 rounded-lg bg-primary/10">
-                    <item.icon className="h-5 w-5 text-primary" />
-                  </div>
-                  <span className="text-sm font-mono text-muted-foreground">{item.title}</span>
+              <div className="flex items-center gap-4 mb-6">
+                <div className="p-3 rounded-2xl bg-gradient-to-br from-primary/10 to-accent/10 group-hover:scale-110 transition-transform">
+                  <item.icon className="h-7 w-7 text-primary" />
                 </div>
-                <h3 className="font-mono font-bold text-xl mb-3">{item.subtitle}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                  {item.description}
-                </p>
-                <Link to={item.link}>
-                  <Button variant="ghost" size="sm" className="gap-2 group-hover:text-primary transition-colors">
-                    {item.linkText}
-                    <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                  </Button>
-                </Link>
+                <span className="text-sm font-mono font-semibold text-muted-foreground uppercase tracking-wider">{item.title}</span>
               </div>
+              <h3 className="font-mono font-bold text-2xl mb-4 text-foreground">{item.subtitle}</h3>
+              <p className="text-muted-foreground text-base leading-relaxed mb-8">
+                {item.description}
+              </p>
+              <Link to={item.link}>
+                <Button variant="ghost" size="lg" className="w-full gap-3 group-hover:text-primary group-hover:bg-primary/5 transition-all duration-300 hover:scale-105">
+                  {item.linkText}
+                  <ArrowRight className="h-5 w-5 group-hover:translate-x-2 transition-transform" />
+                </Button>
+              </Link>
             </div>
           ))}
         </div>

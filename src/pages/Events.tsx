@@ -11,25 +11,46 @@ const events = [
 const Events = () => {
   return (
     <Layout>
-      <section className="py-24">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl font-bold font-mono mb-6">Our <span className="text-gradient">Events</span></h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Join our workshops, hackathons, and tech talks.</p>
+      <section className="modern-section">
+        <div className="modern-container">
+          <div className="text-center mb-20">
+            <h1 className="modern-heading">Our <span className="text-gradient">Events</span></h1>
+            <p className="modern-subheading max-w-3xl mx-auto">Join our workshops, hackathons, and tech talks.</p>
           </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
+
+          <div className="modern-grid grid-cols-1 lg:grid-cols-2 max-w-6xl mx-auto">
             {events.map((event, index) => (
-              <div key={index} className={`glass glass-hover rounded-xl p-6 ${event.upcoming ? 'border-primary/30' : ''}`}>
-                {event.upcoming && <span className="px-2 py-1 rounded-full text-xs font-mono bg-primary/20 text-primary mb-4 inline-block">Upcoming</span>}
-                <h3 className="font-mono font-semibold text-xl mb-3">{event.title}</h3>
-                <p className="text-muted-foreground text-sm mb-4">{event.description}</p>
-                <div className="flex flex-wrap gap-4 text-sm text-muted-foreground mb-4">
-                  <span className="flex items-center gap-1"><Calendar className="h-4 w-4" />{event.date}</span>
-                  <span className="flex items-center gap-1"><MapPin className="h-4 w-4" />{event.location}</span>
-                  <span className="flex items-center gap-1"><Users className="h-4 w-4" />{event.attendees} spots</span>
+              <div key={index} className={`modern-card p-8 group ${event.upcoming ? 'ring-2 ring-primary/30' : ''}`}>
+                {event.upcoming && (
+                  <div className="flex justify-center mb-6">
+                    <span className="px-4 py-2 rounded-full text-sm font-mono font-bold bg-gradient-to-r from-primary to-accent text-white shadow-lg">
+                      Upcoming Event
+                    </span>
+                  </div>
+                )}
+                <h3 className="font-mono font-bold text-2xl mb-4 text-foreground text-center">{event.title}</h3>
+                <p className="text-muted-foreground text-base leading-relaxed mb-6 text-center">{event.description}</p>
+                <div className="grid grid-cols-1 gap-3 mb-6">
+                  <div className="flex items-center justify-center gap-2 text-muted-foreground">
+                    <Calendar className="h-5 w-5 text-primary" />
+                    <span className="font-medium">{event.date}</span>
+                  </div>
+                  <div className="flex items-center justify-center gap-2 text-muted-foreground">
+                    <MapPin className="h-5 w-5 text-primary" />
+                    <span className="font-medium">{event.location}</span>
+                  </div>
+                  <div className="flex items-center justify-center gap-2 text-muted-foreground">
+                    <Users className="h-5 w-5 text-primary" />
+                    <span className="font-medium">{event.attendees} spots available</span>
+                  </div>
                 </div>
-                {event.upcoming && <Button variant="hero" size="sm">Register Now</Button>}
+                {event.upcoming && (
+                  <div className="text-center">
+                    <Button variant="hero" size="lg" className="w-full hover:scale-105 transition-transform">
+                      Register Now
+                    </Button>
+                  </div>
+                )}
               </div>
             ))}
           </div>
