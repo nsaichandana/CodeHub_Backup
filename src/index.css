@@ -100,7 +100,7 @@
   .modern-card {
     @apply bg-card/95 backdrop-blur-xl border border-border/30 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500;
   }
-
+  
   .modern-section {
     @apply py-32 relative;
   }
@@ -219,5 +219,245 @@
     100% {
       transform: translateX(-50%);
     }
+  }
+}
+
+/* 3D Keyboard Contact Styles */
+.keyboard-wrapper-contact * {
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+.keyboard-wrapper-contact #dark-contact {
+  display: none;
+
+  &:not(:checked) {
+    ~ .dark-contact { display: none; }
+    ~ .wrapper-contact { --l: 15%; }
+  }
+
+  &:checked {
+    ~ .light-contact { display: none; }
+    ~ .wrapper-contact { --l: 75%; }
+  }
+}
+
+.keyboard-wrapper-contact label {
+  user-select: none;
+  cursor: pointer;
+  font-size: 24px;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 10;
+}
+
+.keyboard-wrapper-contact .wrapper-contact {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.keyboard-wrapper-contact .keyboard-contact {
+  --size: min(70vh, 70vw);
+  --btn-height: calc(var(--size) * .025);
+  display: flex;
+  gap: 1.5em;
+  font-size: calc(var(--size) * .0175);
+  background-color: hsl(240deg, 20%, calc(var(--l)));
+  padding: 0.8em;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(600px) rotateX(30deg) rotateZ(30deg);
+  animation: color-shift 15s infinite linear;
+  transition: 100ms ease-out;
+}
+
+.keyboard-wrapper-contact .keyboard-contact:before,
+.keyboard-wrapper-contact .keyboard-contact:after {
+  content: "";
+  position: absolute;
+  transition: 100ms ease-out;
+}
+
+.keyboard-wrapper-contact .keyboard-contact:before {
+  width: 100%;
+  height: calc(var(--btn-height) * 1.5);
+  top: 100%;
+  left: 0;
+  background-color: hsl(240deg, 20%, calc(var(--l) - 5%));
+  transform-origin: top center;
+  transform: rotateX(-90deg);
+}
+
+.keyboard-wrapper-contact .keyboard-contact:after {
+  width: calc(var(--btn-height) * 1.5);
+  height: 100%;
+  top: 0;
+  left: 100%;
+  background-color: hsl(240deg, 20%, calc(var(--l) + 5%));
+  transform-origin: center left;
+  transform: rotateY(90deg);
+}
+
+.keyboard-wrapper-contact .keyboard-contact * {
+  transform-style: preserve-3d;
+}
+
+.keyboard-wrapper-contact .keyboard-contact .small p {
+  font-size: .75em;
+}
+
+.keyboard-wrapper-contact .keyboard-contact p {
+  margin: 0;
+  color: var(--color);
+  font-weight: bold;
+  height: calc(var(--size) * .05);
+  min-width: calc(var(--size) * .045);
+  text-align: center;
+  padding: .2em;
+  background-color: hsl(240deg, 20%, calc(var(--l) + 5%));
+  position: relative;
+  transform: translateZ(var(--btn-height));
+  transition: 100ms ease-out;
+  flex-grow: 1;
+  text-shadow: 0 0 .125em var(--color);
+}
+
+.keyboard-wrapper-contact .keyboard-contact p:hover {
+  transform: translateZ(calc(var(--btn-height) * .5));
+  text-shadow: 0 0 .25em var(--color);
+}
+
+.keyboard-wrapper-contact .keyboard-contact p:before,
+.keyboard-wrapper-contact .keyboard-contact p:after {
+  content: "";
+  position: absolute;
+  transition: 200ms ease-out;
+}
+
+.keyboard-wrapper-contact .keyboard-contact p:before {
+  height: var(--btn-height);
+  width: 100%;
+  top: 100%;
+  left: 0;
+  background-color: hsl(240deg, 20%, calc(var(--l)));
+  transform-origin: top center;
+  transform: rotateX(-90deg);
+}
+
+.keyboard-wrapper-contact .keyboard-contact p:after {
+  height: 100%;
+  width: var(--btn-height);
+  top: 0;
+  left: 100%;
+  background-color: hsl(240deg, 20%, calc(var(--l) + 10%));
+  transform-origin: center left;
+  transform: rotateY(90deg);
+}
+
+.keyboard-wrapper-contact .keyboard-contact .left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2em;
+
+  .top {
+    display: flex;
+    gap: 2.5em;
+
+    .fn-keys {
+      display: flex;
+      gap: 0.8em;
+    }
+
+    .group {
+      display: flex;
+      gap: .2em;
+    }
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: .6em;
+
+    .row {
+      display: flex;
+      gap: .2em;
+    }
+  }
+}
+
+.keyboard-wrapper-contact .keyboard-contact .right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: .6em;
+  }
+
+  .row {
+    display: flex;
+    gap: .2em;
+  }
+
+  .top {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2em;
+  }
+
+  .arrows {
+    display: flex;
+    gap: .6em .2em;
+
+    .group {
+      gap: 0;
+    }
+  }
+}
+
+.keyboard-wrapper-contact .keyboard-contact .glow {
+  background-color: var(--color);
+  padding: .2em;
+}
+
+@keyframes color-shift {
+  0% {
+    --color: hsl(0deg, 100%, 50%);
+    transform: perspective(1800px) rotateX(30deg) rotateZ(40deg);
+  }
+  12.5% {--color: hsl(45deg, 100%, 50%)}
+  25% {--color: hsl(90deg, 100%, 50%)}
+  37.5% {--color: hsl(135deg, 100%, 50%)}
+  50% {
+    --color: hsl(180deg, 100%, 50%);
+    transform: perspective(1800px) rotateX(60deg) rotateZ(80deg);
+  }
+  62.5% {--color: hsl(225deg, 100%, 50%)}
+  75% {--color: hsl(270deg, 100%, 50%)}
+  87.5% {--color: hsl(315deg, 100%, 50%)}
+  100% {
+    --color: hsl(360deg, 100%, 50%);
+    transform: perspective(1800px) rotateX(30deg) rotateZ(40deg);
+  }
+}
+
+@property --color {
+  syntax: "<color>";
+  initial-value: yellow;
+  inherits: true;
+}
+
+@media (max-width: 768px) {
+  .keyboard-wrapper-contact .keyboard-contact {
+    --size: min(55vh, 80vw);
+    transform: perspective(400px) rotateX(20deg) rotateZ(20deg);
   }
 }

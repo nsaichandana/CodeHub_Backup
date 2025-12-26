@@ -3,12 +3,44 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Terminal, Sparkles } from "lucide-react";
 import { useMultiParallax } from "@/hooks/useParallax";
 import { Typewriter } from "@/components/ui/typewriter";
+import { StarField3D } from "@/components/3d/StarField3D";
+import { useEffect, useRef } from "react";
 
 export function HeroSection() {
   const { offsets, mousePos } = useMultiParallax([0.1, 0.3, 0.5, 0.8, 1.2]);
+  const bannerRef = useRef<HTMLDivElement>(null);
+  const hasInteracted = useRef(false);
+
+  useEffect(() => {
+    const hideBanner = () => {
+      if (!hasInteracted.current && bannerRef.current) {
+        bannerRef.current.style.opacity = "0";
+        bannerRef.current.style.transition = "opacity 0.5s ease";
+        setTimeout(() => {
+          if (bannerRef.current) bannerRef.current.remove();
+        }, 500);
+        hasInteracted.current = true;
+      }
+    };
+
+    window.addEventListener("wheel", hideBanner, { once: true });
+    window.addEventListener("pointerdown", hideBanner, { once: true });
+
+    return () => {
+      window.removeEventListener("wheel", hideBanner);
+      window.removeEventListener("pointerdown", hideBanner);
+    };
+  }, []);
 
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <StarField3D />
+
+      {/* Banner */}
+      <div ref={bannerRef} className="fixed top-0 left-0 w-full p-4 bg-black/40 backdrop-blur-sm text-white text-center font-sans text-base z-10 border-b border-white/20">
+        You can zoom in and click and drag to explore the scene.
+      </div>
+
       {/* Multiple Parallax Layers */}
       <div className="absolute inset-0 grid-pattern opacity-30" />
 
@@ -59,7 +91,7 @@ export function HeroSection() {
         }}
       />
       
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto px-4 relative z-20">
         <div className="max-w-4xl mx-auto text-center">
           {/* Terminal Header */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/50 border border-border mb-8 animate-fade-in">

@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { Mail, MapPin, Send } from "lucide-react";
+import { Send } from "lucide-react";
+import { Keyboard3DContact } from "../components/3d/Keyboard3DContact";
 
 const Contact = () => {
   const [name, setName] = useState("");
@@ -28,25 +29,8 @@ const Contact = () => {
           </div>
 
           <div className="modern-grid grid-cols-1 lg:grid-cols-2 max-w-6xl mx-auto gap-16">
-            <div className="space-y-8">
-              <div className="modern-card p-8 flex items-center gap-6 group">
-                <div className="p-4 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 group-hover:scale-110 transition-transform">
-                  <Mail className="h-8 w-8 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-mono font-bold text-xl mb-2 text-foreground">Email</h3>
-                  <p className="text-muted-foreground text-lg">codehub@example.com</p>
-                </div>
-              </div>
-              <div className="modern-card p-8 flex items-center gap-6 group">
-                <div className="p-4 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 group-hover:scale-110 transition-transform">
-                  <MapPin className="h-8 w-8 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-mono font-bold text-xl mb-2 text-foreground">Location</h3>
-                  <p className="text-muted-foreground text-lg">Tech Building, Room 101</p>
-                </div>
-              </div>
+            <div className="modern-card p-8 rounded-3xl overflow-hidden flex items-center justify-center">
+              <Keyboard3DContact />
             </div>
 
             <form onSubmit={handleSubmit} className="modern-card p-8 space-y-6">
