@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Send } from "lucide-react";
-import { Keyboard3DContact } from "../components/3d/Keyboard3DContact";
+import { Astronaut3DContact } from "../components/3d/Astronaut3DContact";
 
 const Contact = () => {
   const [name, setName] = useState("");
@@ -29,8 +29,8 @@ const Contact = () => {
           </div>
 
           <div className="modern-grid grid-cols-1 lg:grid-cols-2 max-w-6xl mx-auto gap-16">
-            <div className="modern-card p-8 rounded-3xl overflow-hidden flex items-center justify-center">
-              <Keyboard3DContact />
+            <div className="modern-card p-4 rounded-3xl overflow-hidden h-full flex items-center justify-center">
+              <Astronaut3DContact />
             </div>
 
             <form onSubmit={handleSubmit} className="modern-card p-8 space-y-6">
