@@ -22,3 +22,14 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+
+# Local backup folders
+src__backup_*
+src/src__backup_*
+
+# Vite temporary files
+*.timestamp-*.mjs
+dist/
+node_modules/
+

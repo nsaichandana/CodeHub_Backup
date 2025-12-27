@@ -90,7 +90,7 @@ export function HeroSection() {
           transformStyle: 'preserve-3d'
         }}
       />
-      
+
       <div className="container mx-auto px-4 relative z-20">
         <div className="max-w-4xl mx-auto text-center">
           {/* Terminal Header */}
